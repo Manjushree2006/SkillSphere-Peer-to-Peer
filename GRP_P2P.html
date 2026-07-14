@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SkillSphere: Peer-to-Peer Learning Platform — Royal Purple Mist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* === Royal Purple Mist Theme (visual-only changes) === */
+        :root{
+            --accent-1: #9575CD;   /* lighter purple */
+            --accent-2: #6A4BCF;   /* mid purple */
+            --accent-3: #4B2E83;   /* deep purple */
+            --bg-soft-1: #F6F1FB;  /* pale lavender */
+            --text-color: #000000; /* changed to pure black for max readability */
+            --muted-text: #5b4670; /* readable muted color */
+            --card-bg: rgba(255,255,255,0.98);
+            --shadow: 0 6px 20px rgba(75,46,131,0.08);
+        }
+
+        /* --- General and Layout (Royal Purple Mist) --- */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(160deg, #8557a8 0%, #F2ECFB 30%, #F0E9FF 60%, #FFF9FF 100%);
+            color: var(--text-color);
+            font-weight: 400;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .flex-row { display: flex; gap: 20px; }
+
+        /* --- Global Form Elements --- */
+        input[type="text"], input[type="email"], input[type="tel"], textarea, select, input[type="datetime-local"], input[type="url"], input[type="number"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(75,46,131,0.08);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            background-color: white;
+            color: var(--text-color);
+            font-weight: 300;
+            box-shadow: 0 6px 18px rgba(75,46,131,0.03);
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent-2); outline: none; box-shadow: 0 0 0 6px rgba(105,78,192,0.08); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-color); }
+
+        /* --- Buttons --- */
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 26px rgba(106,75,207,0.12);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(106,75,207,0.16); }
+        .btn-chat { background-color: #8a79d6; color: #fff; border-radius:8px; padding:10px 12px; border:none; cursor:pointer; }
+        .btn-chat:hover { opacity:0.95; }
+
+        /* --- Header (Fixed & Styled) --- */
+        header.fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding: 0 5%;
+            border-bottom: 1px solid rgba(75,46,131,0.06);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+        main { padding-top: 92px; }
+
+        /* SkillSphere logo style (Royal Purple Mist) */
+        .homepage-header .logo { 
+            color: var(--accent-2); 
+            font-weight: 900; 
+            font-size: 1.9em;
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        .logo .icon {
+            width:44px; height:44px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            display:inline-flex; align-items:center; justify-content:center; color:white; font-weight:800; border-radius:10px;
+            box-shadow: 0 8px 24px rgba(75,46,131,0.12);
+        }
+        /* Navigation links to the right */
+        .homepage-header .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .homepage-header .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 8px;
+        }
+        .homepage-header .nav-links a:hover {
+            color: var(--accent-2);
+        }
+        .homepage-header .nav-links a.primary {
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: white;
+            box-shadow: 0 8px 26px rgba(106,75,207,0.12);
+        }
+
+        .homepage-hero {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            padding: 80px 5%;
+            align-items: center;
+            gap: 50px;
+        }
+        .hero-left h1 { font-size: 3.2em; color: var(--text-color); font-weight: 700; margin-bottom: 15px; }
+        .hero-right {
+            padding: 30px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(246,241,251,0.9));
+            border-radius: 12px;
+            box-shadow: 0 8px 26px rgba(75,46,131,0.06);
+            text-align: center;
+            border: 1px solid rgba(75,46,131,0.04);
+        }
+        .hero-right h4 { color: var(--accent-2); margin-bottom: 20px; border-bottom: 1px solid rgba(75,46,131,0.04); padding-bottom: 15px; font-weight: 600; }
+        .hero-right .credits { color: var(--accent-3); font-size: 2.2em; font-weight: 700; margin-top: 10px; }
+
+        /* --- Registration --- */
+        #register {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            min-height: 100vh;
+            background: transparent;
+        }
+        .reg-sidebar {
+            background: linear-gradient(180deg, rgba(75,46,131,0.09), rgba(149,117,205,0.03));
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            border-radius: 12px;
+            margin: 28px;
+        }
+        .reg-steps .step { padding: 10px 0; border-left: 2px solid rgba(255,255,255,0.06); margin-left: 10px; padding-left: 15px; color: rgba(255,255,255,0.85); font-weight: 300; }
+        .reg-steps .step span { background-color: rgba(255,255,255,0.08); color: #fff; font-size: 0.9em; padding: 4px 8px; border-radius: 6px; }
+
+        .reg-form-container {
+            padding: 40px 60px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(75,46,131,0.05);
+            margin: 40px;
+        }
+        .agreement-box { background: linear-gradient(180deg, rgba(149,117,205,0.05), rgba(231,223,250,0.02)); border: 1px solid rgba(106,75,207,0.08); padding:12px; border-radius:8px; }
+        
+        .field-group { display: flex; gap: 30px; }
+        .field-group > div { flex: 1; }
+
+        /* --- Dashboard Layout & Sidebar (Neat & Royal) --- */
+        #dashboard-layout, #organize, #feedback { display: flex; min-height: 100vh; background-color: transparent; padding-bottom: 28px; }
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, rgba(75,46,131,0.12), rgba(75,46,131,0.06));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 12px 40px rgba(75,46,131,0.06);
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            margin: 28px;
+            border: 1px solid rgba(75,46,131,0.04);
+        }
+        .sidebar .logo { padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); margin-bottom: 20px; color: white; font-weight: 700; font-size: 1.3em; }
+        .sidebar nav { flex-grow: 1; padding-top:6px; }
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s, border-left 0.3s;
+            border-left: 4px solid transparent;
+            margin: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .sidebar nav a:hover, .sidebar nav .active {
+            background: linear-gradient(90deg, rgba(149,117,205,0.06), rgba(106,75,207,0.04));
+            color: #fff;
+            border-left-color: var(--accent-1);
+        }
+
+        .main-content { flex-grow: 1; padding: 30px 40px; color: var(--text-color); }
+        .dashboard-header { margin-bottom: 30px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+        .credit-display { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: #fff; padding:8px 12px; border-radius:8px; font-weight:600; margin-right: 15px; }
+
+        /* Dashboard Stats Cards (Royal look) */
+        .stats-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; margin-bottom: 32px; }
+        .stat-card {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(75,46,131,0.04);
+            border: 1px solid rgba(75,46,131,0.04);
+        }
+        .stat-value { font-size: 1.6em; font-weight: 700; color: var(--text-color); }
+        .stat-status { color: var(--accent-2); font-weight: 600; }
+        .reputation-score { border-left: 5px solid #F39C12; }
+        .reputation-score .stat-value { color: #F39C12; }
+
+        /* Session Cards (Neat) */
+        .session-grid { gap: 25px; margin-top: 20px; display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .session-card {
+            background-color: var(--card-bg);
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(75,46,131,0.04);
+            border-left: 6px solid var(--accent-1);
+            box-shadow: 0 8px 22px rgba(75,46,131,0.03);
+            color: var(--text-color);
+        }
+        .session-card h4 { color: var(--text-color); font-weight: 600; margin-top: 5px; }
+        .session-card.mentoring { border-left-color: #F39C12; }
+        .session-card.mentoring .label { background-color: #F39C12; }
+        
+        /* Content Areas for Navigation */
+        .content-area {
+            background: var(--card-bg);
+            padding: 26px;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(75,46,131,0.03);
+            margin-top: 20px;
+            border: 1px solid rgba(75,46,131,0.02);
+        }
+        .content-area h3 { margin-top: 0; color: var(--text-color); font-weight: 600; }
+
+        /* small helpers */
+        .muted { color: var(--muted-text); }
+        .center { text-align:center; }
+        .ghost { background:transparent; border:1px solid rgba(75,46,131,0.06); padding:8px 12px; border-radius:8px; cursor:pointer; color:var(--text-color); }
+
+        /* attendance modal */
+        .attendance-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:2000; }
+        .attendance-modal{ width:920px; max-width:95%; background:var(--card-bg); padding:18px; border-radius:12px; color:var(--text-color); max-height:85vh; overflow:auto; }
+        .participant-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 8px; border-bottom:1px solid rgba(0,0,0,0.04); }
+        .badge-pill{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff; padding:6px 8px; border-radius:8px; font-size:0.85rem; }
+
+        /* responsive */
+        @media (max-width: 980px) {
+            .homepage-hero { grid-template-columns: 1fr; padding: 40px 5%; }
+            #register { grid-template-columns: 1fr; }
+            #dashboard-layout, #organize, #feedback { flex-direction: column; }
+            .sidebar { width: 100%; order: 2; margin: 18px 0; }
+            .main-content { order: 1; padding: 18px; }
+            main { padding-top: 100px; }
+            header.fixed { padding: 0 4%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED header with Royal Purple Mist logo left and Login/Sign up grouped right -->
+    <header class="fixed homepage-header" role="banner">
+        <div class="logo" aria-label="SkillSphere logo">
+            <div class="icon">SS</div>
+            <div>SkillSphere</div>
+        </div>
+        <nav class="nav-links" role="navigation" aria-label="main navigation">
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('dashboard-layout'); showContentArea('browse-content')">Dashboard</a>
+            <a href="#" onclick="loginUser()">Login</a>
+            <a href="#" class="primary" onclick="showSection('register')">Sign Up</a>
+        </nav>
+    </header>
+
+<main>
+    <section id="home">
+        <div class="homepage-hero">
+            <div class="hero-left">
+                <h1>Peer to Peer Learning.</h1>
+                <p>Join the cycle of give-and-take. Learn from peers, share your knowledge, and earn credits in a mutual learning environment.</p>
+                <button class="btn-primary" onclick="showSection('register')">Start Learning ↗</button>
+                <div class="flex-row hero-stats" style="margin-top:18px;">
+                    <div>
+                        <h3 style="color:var(--text-color)">2,500+</h3><span class="muted">Active Students</span>
+                    </div>
+                    <div>
+                        <h3 style="color:var(--text-color)">12k+</h3><span class="muted">Sessions Held</span>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.8em; color: var(--muted-text);">TRUSTED BY UNIVERSITIES: VIDYASHILP</p>
+            </div>
+            <div class="hero-right">
+                <h4 style="border-bottom: none;">CYCLE OF GIVE-AND-TAKE</h4>
+                <p class="muted">To continue learning, you must also help others.</p>
+                <div style="margin-top: 30px;">
+                    <p style="color: var(--text-color);">Learning Credits</p>
+                    <div class="credits" style="font-weight:700; color:var(--accent-3); font-size:2rem;">120</div>
+                    <p style="color: var(--accent-2); font-size: 0.85em;">Earned by teaching</p>
+                </div>
+                <h4 style="margin-top: 30px;">Recognition</h4>
+                <p class="muted">Earn BADGES & Build REPUTATION</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" style="display:none;">
+        <div class="reg-sidebar">
+            <div class="logo" style="color:#fff">SkillSphere</div>
+            <h2 style="color:#fff">Join the Community</h2>
+            <p style="color:rgba(255,255,255,0.9)">Connect with peers, share knowledge, and grow together.</p>
+            <div class="reg-steps">
+                <div class="step active"><span>1</span> Register Details</div>
+                <div class="step"><span>2</span> Sign Agreement</div>
+                <div class="step"><span>3</span> Start Learning</div>
+            </div>
+        </div>
+        <div class="reg-form-container">
+            <h2 style="color:var(--text-color)">Student Registration</h2>
+            <form id="registration-form" onsubmit="handleRegistration(event)">
+                <div class="field-group">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="reg-name" value="Jane Doe" required></div>
+                    <div class="form-group"><label>Student ID</label><input type="text" id="reg-sid" value="STU123456" required></div>
+                </div>
+                <div class="field-group">
+                    <div class="form-group"><label>Email (University)</label><input type="email" id="reg-email" value="jane@university.edu" required></div>
+                    <div class="form-group"><label>Phone</label><input type="tel" id="reg-phone" value="+1 234 567 890" required></div>
+                </div>
+                <div class="field-group">
+                    <div class="form-group"><label>Branch</label><input type="text" id="reg-branch" value="Computer Science" required></div>
+                    <div class="form-group"><label>Year</label>
+                        <select id="reg-year" required>
+                            <option value="">Select Year</option>
+                            <option>1st</option>
+                            <option selected>2nd</option>
+                            <option>3rd</option>
+                            <option>4th</option>
+                            <option>PG</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group"><label>Bio</label><textarea id="reg-bio" rows="3">Tell us about your skills and interests...</textarea></div>
+                
+                <div class="form-group">
+                    <label>Initial Role Preference</label>
+                    <input type="radio" name="role" value="Learner" id="role-learner" checked style="width: auto;"><span style="margin-left: 5px; margin-right: 20px; color:var(--text-color)">Learner</span>
+                    <input type="radio" name="role" value="Organizer" id="role-organizer" style="width: auto;"><span style="margin-left: 5px; margin-right: 20px; color:var(--text-color)">Organizer</span>
+                    <input type="radio" name="role" value="Both" id="role-both" style="width: auto;"><span style="margin-left: 5px; color:var(--text-color)">Both</span>
+                </div>
+
+                <div class="agreement-box">
+                    <p style="font-size: 1.1em; color: var(--accent-2); margin-bottom: 10px;">Initial Agreement</p>
+                    <p class="agreement-text muted">"To continue learning, you must also <strong>help others learn</strong>." By signing up, I agree to SkillSphere's terms of mutual learning. I understand that I must <strong>contribute at least one session per semester</strong> to maintain access.</p>
+                    <div style="margin-top: 10px;"><input type="checkbox" id="reg-agreement" required style="width: auto;"> <label for="reg-agreement" style="display: inline; font-weight: 400; color:var(--text-color);">I Agree to the terms and bond</label></div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">Complete Registration</button>
+                <p style="text-align: center; margin-top: 15px; font-size: 0.9em;" class="muted">Already have an account? <a href="#" onclick="loginUser()" style="color: var(--accent-1);">Login here</a></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard-layout" style="display:none;">
+        <div class="sidebar">
+            <div class="logo">SkillSphere</div>
+            <nav>
+                <!-- explicit onclick to ensure these always work (fixes missing access issue) -->
+                <a id="nav-browse" onclick="showSection('dashboard-layout'); showContentArea('browse-content')" class="nav-link active" data-content="browse-content"><i class="fas fa-search"></i> Browse Sessions</a>
+                <a id="nav-schedule" onclick="showSection('dashboard-layout'); showContentArea('my-schedule-content')" class="nav-link" data-content="my-schedule-content"><i class="fas fa-calendar-alt"></i> My Schedule</a>
+                <a id="nav-contributions" onclick="showSection('dashboard-layout'); showContentArea('contributions-content')" class="nav-link" data-content="contributions-content"><i class="fas fa-hands-helping"></i> Contributions</a>
+                <a id="nav-badges" onclick="showSection('dashboard-layout'); showContentArea('badges-stats-content'); loadBadgesAndCertificates()" class="nav-link" data-content="badges-stats-content"><i class="fas fa-certificate"></i> Badges & Stats</a>
+                <!-- NEW: Chat -->
+                <a id="nav-chat" onclick="showSection('dashboard-layout'); showContentArea('chat-content')" class="nav-link" data-content="chat-content"><i class="fas fa-comments"></i> Chat</a>
+            </nav>
+            <div class="user-profile" style="padding:16px;">
+                <div id="user-avatar" style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-weight: bold; margin-bottom: 10px;">JD</div>
+                <h4 style="color:#fff"><span id="user-display-name">Jane Doe</span></h4>
+                <div style="color:rgba(255,255,255,0.9)">Student ID: 12345</div>
+                <div id="user-role" style="color:rgba(255,255,255,0.9); margin-top:8px;">Role: Learner</div>
+                <a href="#" class="logout-btn" onclick="logoutUser()" style="color: #fff; text-decoration:none; margin-top:8px; display:inline-block;">Logout <i class="fas fa-sign-out-alt"></i></a>
+                <div style="margin-top:12px;">
+                    <button class="btn-primary" id="organize-btn" onclick="showSection('organize')" style="width:100%;"> + Organize Session</button>
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            
+            <div id="browse-content" class="content-area">
+                 <div class="dashboard-header">
+                    <h2>Browse Sessions</h2>
+                    <div class="flex-row" style="align-items: center;">
+                        <span class="credit-display"><span id="stat-credits">120</span> Credits</span>
+                        <button class="btn-primary" id="organize-cta" onclick="showSection('organize')"> + Organize Session</button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card"><h3 style="color:var(--text-color)">Sessions Attended (X)</h3><div class="stat-value" id="stat-attended">12</div><p class="stat-status muted">Good standing</p></div>
+                    <div class="stat-card"><h3 style="color:var(--text-color)">Sessions Contributed (Y)</h3><div class="stat-value" id="stat-contributed">3</div><p class="stat-status muted">Requirement met</p></div>
+                    <div class="stat-card reputation-score"><h3 style="color:var(--text-color)">Reputation Score</h3><div class="stat-value">4.8 ★</div><p class="stat-status" style="color: #f39c12;">Based on 15 reviews</p></div>
+                    <div class="stat-card" style="position: relative;">
+                        <h3 style="margin-bottom: 15px; color:var(--text-color)">Filter by Topic</h3>
+                        <select id="topic-filter" onchange="renderSessions(this.value)" style="padding:10px; border-radius:8px; color:var(--text-color);">
+                            <option value="All Topics">All Topics</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h3 style="color:var(--text-color)">Recommended Sessions</h3>
+                <div class="session-grid" id="active-sessions-list"></div>
+                <p id="no-sessions" style="text-align: center; margin-top: 30px; display: none; color: var(--muted-text);">No ongoing sessions match your filter criteria right now.</p>
+            </div>
+
+            <div id="my-schedule-content" class="content-area" style="display:none;">
+                <h2 style="color:var(--text-color)">My Schedule</h2>
+                <p class="muted">View your upcoming enrollments (Learner), sessions you are mentoring (Organizer), and give feedback for sessions you attended.</p>
+                <div id="my-sessions-list" class="session-grid" style="grid-template-columns: 1fr;"></div>
+            </div>
+            
+            <div id="contributions-content" class="content-area" style="display:none;">
+                <h2 style="color:var(--text-color)">Contribution Tracking</h2>
+                <p class="muted">This log tracks your sessions contributed (Y) versus sessions attended (X).</p>
+                <div class="stat-card" style="border-left: 5px solid #e74c3c;">
+                    <h3 style="color:var(--text-color)">Contribution Ratio (Y/X)</h3>
+                    <div class="stat-value" id="ratio-display">3 / 12 (25%)</div>
+                    <p style="color: #e74c3c;">**Minimum Contribution Rule:** If Y=0 for a fixed period, access will be restricted.</p>
+                </div>
+                <p style="margin-top: 20px;">List of all sessions taught and shared resources will appear here...</p>
+            </div>
+
+            <div id="badges-stats-content" class="content-area" style="display:none;">
+                <h2 style="color:var(--text-color)">Recognition & Badges</h2>
+                <p class="muted">Badges earned by active contributors for teaching quality and consistency.</p>
+                <div id="badges-list" class="session-grid" style="grid-template-columns: 1fr;"></div>
+            </div>
+
+            <!-- NEW: Chat content -->
+            <div id="chat-content" class="content-area" style="display:none;">
+                <h2 style="color:var(--text-color)">Chat</h2>
+                <p class="muted">Chat between learners and organizers.</p>
+                <div id="chat-messages" style="height:260px; overflow-y:auto; background:var(--card-bg); padding:12px; border-radius:8px; margin-bottom:10px;"></div>
+                <form id="chat-form" onsubmit="sendChatMessage(event)" style="display:flex; gap:8px; margin-top:8px;">
+                    <input id="chat-input" type="text" placeholder="Type a message..." style="flex:1; padding:8px;" required>
+                    <button class="btn-primary" type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="organize" style="display:none;">
+         <div class="sidebar">
+            <div class="logo">SkillSphere</div>
+            <nav>
+                <a onclick="showSection('dashboard-layout'); showContentArea('browse-content')" class="nav-link" data-content="browse-content"><i class="fas fa-search"></i> Browse Sessions</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('my-schedule-content')" class="nav-link" data-content="my-schedule-content"><i class="fas fa-calendar-alt"></i> My Schedule</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('contributions-content')" class="nav-link" data-content="contributions-content"><i class="fas fa-hands-helping"></i> Contributions</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('badges-stats-content'); loadBadgesAndCertificates()" class="nav-link" data-content="badges-stats-content"><i class="fas fa-certificate"></i> Badges & Stats</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('chat-content')" class="nav-link" data-content="chat-content"><i class="fas fa-comments"></i> Chat</a>
+            </nav>
+            <div class="user-profile">
+                <div style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-weight: bold; margin-bottom: 10px;">JD</div>
+                <h4>Jane Doe</h4>
+                <div>Student ID: 12345</div>
+                <a href="#" class="logout-btn" onclick="logoutUser()" style="color:#fff; text-decoration:none;">Logout <i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="content-area">
+                <h2>📅 Organize a New Session</h2>
+                <form id="session-creation-form" onsubmit="createSession(event)" style="background-color: var(--card-bg); padding: 30px; border-radius: 10px;">
+                    <div class="field-group">
+                        <div class="form-group"><label>Session Topic</label><input type="text" id="sess-topic" required></div>
+                        <div class="form-group"><label>Date and Time</label><input type="datetime-local" id="sess-datetime" required></div>
+                    </div>
+                    <div class="field-group">
+                        <div class="form-group" style="flex: 0.5;"><label>Cost (Credits)</label><input type="number" id="sess-cost" value="3" min="1" required></div>
+                        <div class="form-group" style="flex: 0.5;">
+                            <label>Topic Category</label>
+                            <select id="sess-category">
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <div class="form-group" style="flex: 0.5;"><label>Meeting Type</label><select id="sess-type" onchange="toggleVenueInput(this.value)"><option value="online">Online (Zoom/Meet)</option><option value="physical">Physical/Campus</option></select></div>
+                        <div class="form-group" id="venue-input" style="flex: 0.5;">
+                            <label id="venue-label">Online Meeting Link (e.g., Zoom/Meet URL)</label>
+                            <input type="text" id="sess-venue" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group"><label>Brief Description</label><textarea id="sess-desc" rows="4" required></textarea></div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Post Session & Start Earning</button>
+                </form>
+                <p id="organize-permission-note" class="muted" style="margin-top:12px; display:none;">(You don't have permission to organize — change role to Organizer or Both.)</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="feedback" style="display:none;">
+        <div class="sidebar">
+             <div class="logo">SkillSphere</div>
+             <nav>
+                <a onclick="showSection('dashboard-layout'); showContentArea('browse-content')" class="nav-link" data-content="browse-content"><i class="fas fa-search"></i> Browse Sessions</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('my-schedule-content')" class="nav-link" data-content="my-schedule-content"><i class="fas fa-calendar-alt"></i> My Schedule</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('contributions-content')" class="nav-link" data-content="contributions-content"><i class="fas fa-hands-helping"></i> Contributions</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('badges-stats-content'); loadBadgesAndCertificates()" class="nav-link" data-content="badges-stats-content"><i class="fas fa-certificate"></i> Badges & Stats</a>
+                <a onclick="showSection('dashboard-layout'); showContentArea('chat-content')" class="nav-link" data-content="chat-content"><i class="fas fa-comments"></i> Chat</a>
+             </nav>
+             <div class="user-profile">
+                 <div style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-weight: bold; margin-bottom: 10px;">JD</div>
+                 <h4>Jane Doe</h4>
+                 <div>Student ID: 12345</div>
+                 <a href="#" class="logout-btn" onclick="logoutUser()" style="color:#fff; text-decoration:none;">Logout <i class="fas fa-sign-out-alt"></i></a>
+             </div>
+        </div>
+        <div class="main-content">
+            <div class="content-area">
+                <h2>⭐ Rate & Give Feedback</h2>
+                <div id="feedback-content">
+                    <h3 id="feedback-session-title">Feedback for: [Session Title]</h3>
+                    <p class="muted">Your validation ensures the quality of our peer contributions and helps the mentor earn credits!</p>
+                    
+                    <div class="form-group">
+                        <label>Mentor Rating:</label>
+                        <div class="stars" id="rating-stars">
+                            <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                        </div>
+                        <input type="hidden" id="selected-rating" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Detailed Feedback:</label>
+                        <textarea id="feedback-text" rows="4" placeholder="What was great? What could be improved?"></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="submitFeedback()">Submit Feedback</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Mentor Feedback Modal (NEW) -->
+<div id="mentor-feedback-modal" class="attendance-overlay" style="display:none;">
+  <div class="attendance-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="mentor-feedback-title" style="margin:0;">Session Feedback</h3>
+      <button class="ghost" onclick="closeMentorFeedback()">Close</button>
+    </div>
+    <div id="mentor-feedback-list">
+      <!-- feedback items injected here -->
+    </div>
+  </div>
+</div>
+
+<footer style="padding:18px 5%; color:var(--muted-text);">
+    © SkillSphere — Royal Purple Mist • A hub where all talents connect.
+</footer>
+
+<div id="login-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); align-items:center; justify-content:center; z-index:3000;">
+  <div style="background:#fff; padding:24px 28px; border-radius:10px; width:320px; box-shadow:0 10px 30px rgba(0,0,0,0.12);">
+    <h3 style="margin-top:0; margin-bottom:12px;">Login</h3>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" required>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-password" required>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+      <button class="ghost" onclick="closeLoginModal()">Cancel</button>
+      <button class="btn-primary" onclick="submitLogin()">Login</button>
+    </div>
+    <p class="muted" style="margin-top:8px; font-size:0.8rem;">
+      For now, password for newly registered users is <strong>password123</strong>.
+    </p>
+  </div>
+</div>
+<div id="attendance-overlay" class="attendance-overlay" style="display:none;">
+  <div class="attendance-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="attendance-title" style="margin:0;">Manage Attendance</h3>
+      <button class="ghost" onclick="closeAttendanceModal()">Close</button>
+    </div>
+    <div id="attendance-list">
+      <!-- participants will be injected here -->
+    </div>
+  </div>
+</div>
+
+<script>
+    // --- Global state (in memory only) ---
+    let currentUser = null;
+    const sections = ['home', 'register', 'dashboard-layout', 'organize', 'feedback'];
+    const contentAreas = ['browse-content', 'my-schedule-content', 'contributions-content', 'badges-stats-content', 'chat-content'];
+
+    // NEW: track which session's chat is open
+    let currentChatSessionId = null;
+
+    function canJoin() {
+        return currentUser && (currentUser.role === 'Learner' || currentUser.role === 'Both');
+    }
+    function canOrganize() {
+        return currentUser && (currentUser.role === 'Organizer' || currentUser.role === 'Both');
+    }
+    function canChat() { return !!currentUser; }
+
+    function showSection(id) {
+        sections.forEach(secId => {
+            const el = document.getElementById(secId);
+            if (el) el.style.display = 'none';
+        });
+        const target = document.getElementById(id);
+        if (target) {
+            if (id === 'organize' && !canOrganize()) {
+                alert('You do not have permission to organize sessions. Change your role to Organizer or Both.');
+                return;
+            }
+            target.style.display = 'block';
+        }
+        if (id === 'dashboard-layout') {
+            refreshDashboard();
+        }
+    }
+
+    function showContentArea(targetId) {
+        contentAreas.forEach(areaId => {
+            const area = document.getElementById(areaId);
+            if (area) area.style.display = 'none';
+        });
+        const target = document.getElementById(targetId);
+        if (target) target.style.display = 'block';
+
+        document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-content') === targetId) {
+                link.classList.add('active');
+            }
+        });
+
+        if (targetId === 'browse-content') {
+            const filter = document.getElementById('topic-filter');
+            const cat = filter ? filter.value : 'All Topics';
+            loadSessionsToUI(cat);
+        } else if (targetId === 'my-schedule-content') {
+            loadMySchedule();
+        } else if (targetId === 'contributions-content') {
+            updateContributionView();
+        } else if (targetId === 'badges-stats-content') {
+            loadBadgesAndCertificates();
+        } else if (targetId === 'chat-content') {
+            if (!canChat()) {
+                alert('Please login to use chat.');
+                return;
+            }
+            loadChatMessages();
+        }
+    }
+
+    // --- Backend helpers ---
+    async function fetchCurrentUser() {
+        try {
+            const res = await fetch('http://localhost:5000/api/me', { credentials: 'include' });
+            if (!res.ok) return null;
+            currentUser = await res.json();
+            updateUserProfileUI();
+            return currentUser;
+        } catch (e) {
+            console.error('Error /api/me', e);
+            return null;
+        }
+    }
+
+    function updateUserProfileUI() {
+        if (!currentUser) return;
+        const nameEl = document.getElementById('user-display-name');
+        const avatarEl = document.getElementById('user-avatar');
+        const roleEl = document.getElementById('user-role');
+
+        if (nameEl) nameEl.textContent = currentUser.name || 'User';
+        if (roleEl) roleEl.textContent = 'Role: ' + (currentUser.role || 'Learner');
+
+        if (avatarEl && currentUser.name) {
+            const initials = currentUser.name.trim().split(' ').map(p => p[0]).join('').slice(0,2).toUpperCase();
+            avatarEl.textContent = initials;
+        }
+
+        const organizeNote = document.getElementById('organize-permission-note');
+        if (organizeNote) organizeNote.style.display = canOrganize() ? 'none' : 'block';
+    }
+
+    async function refreshDashboard() {
+        await fetchCurrentUser();
+        updateDashboardStats();
+        const activeLink = document.querySelector('.sidebar .nav-link.active');
+        const activeContentId = activeLink ? activeLink.getAttribute('data-content') : 'browse-content';
+        showContentArea(activeContentId);
+    }
+
+    function updateDashboardStats() {
+        if (!currentUser) return;
+        const attended = Number(currentUser.attended_count || 0);
+        const contributed = Number(currentUser.contributed_count || 0);
+        const credits = Number(currentUser.credits || 0);
+
+        const statCredits = document.getElementById('stat-credits');
+        const statAttended = document.getElementById('stat-attended');
+        const statContributed = document.getElementById('stat-contributed');
+        const ratioDisplay = document.getElementById('ratio-display');
+
+        if (statCredits) statCredits.textContent = credits;
+        if (statAttended) statAttended.textContent = attended;
+        if (statContributed) statContributed.textContent = contributed;
+
+        if (ratioDisplay) {
+            const ratio = attended > 0 ? ((contributed / attended) * 100).toFixed(0) : 0;
+            ratioDisplay.textContent = `${contributed} / ${attended} (${ratio}%)`;
+        }
+    }
+
+    // --- Sessions list ---
+    async function loadSessionsToUI(categoryFilter = 'All Topics') {
+        try {
+            const url = new URL('http://localhost:5000/api/sessions');
+            if (categoryFilter && categoryFilter !== 'All Topics') {
+                url.searchParams.set('category', categoryFilter);
+            }
+            const res = await fetch(url, { credentials: 'include' });
+            if (!res.ok) throw new Error('sessions error');
+            const sessions = await res.json();
+
+            const list = document.getElementById('active-sessions-list');
+            const emptyMsg = document.getElementById('no-sessions');
+            if (!list) return;
+            list.innerHTML = '';
+
+            if (!sessions.length) {
+                if (emptyMsg) emptyMsg.style.display = 'block';
+                return;
+            }
+            if (emptyMsg) emptyMsg.style.display = 'none';
+
+            sessions.forEach(s => {
+                const div = document.createElement('div');
+                div.className = 'session-card';
+                div.innerHTML = `
+                    <p class="meta" style="display:flex;justify-content:space-between">
+                        <span class="label">Learning</span>
+                        <span>${s.cost} Credits</span>
+                        <span style="font-weight:500">${s.category}</span>
+                    </p>
+                    <h4>${s.topic}</h4>
+                    <p class="by" style="color:#5b4670">by ${s.mentor_name}</p>
+                    <p class="meta" style="color:#5b4670">${new Date(s.datetime).toLocaleString()}</p>
+                    <p class="meta" style="color:#5b4670">${s.venue}</p>
+                    <div style="display:flex;justify-content:space-between;margin-top:15px">
+                        <button class="btn-primary" onclick="joinSession(${s.id}, ${s.cost})">
+                            Join ${s.cost} Credits
+                        </button>
+                        <!-- New per-session chat button -->
+                        <button class="ghost" onclick="openSessionChat(${s.id}, '${s.topic.replace(/'/g, "\\'")}')">
+                            Chat
+                        </button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        } catch (e) {
+            console.error('Error loading sessions', e);
+        }
+    }
+
+    // --- Registration ---
+    async function handleRegistration(event) {
+        event.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const sid = document.getElementById('reg-sid').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const branch = document.getElementById('reg-branch').value.trim();
+        const year = document.getElementById('reg-year').value;
+        const bio = document.getElementById('reg-bio').value.trim();
+        const roleInput = document.querySelector('input[name="role"]:checked');
+        const role = roleInput ? roleInput.value : 'Learner';
+        const agreed = document.getElementById('reg-agreement').checked;
+
+        if (!agreed) {
+            alert('You must agree to the terms to continue.');
+            return;
+        }
+        try {
+            const res = await fetch('http://localhost:5000/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({
+                    name,
+                    student_id: sid,
+                    email,
+                    phone,
+                    branch,
+                    year,
+                    bio,
+                    role
+                })
+            });
+            if (!res.ok) {
+                const msg = await res.text();
+                alert(msg || 'Registration failed.');
+                return;
+            }
+
+            currentUser = await res.json();
+            updateUserProfileUI();
+            showSection('dashboard-layout');
+        } catch (e) {
+            console.error('Registration error', e);
+            alert('Registration error. Try again.');
+        }
+    }
+
+    // --- Login ---
+    async function submitLogin() {
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+            alert('Please enter email and password.');
+            return;
+        }
+
+        try {
+            const res = await fetch('http://localhost:5000/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ email, password })
+            });
+            if (!res.ok) {
+                const msg = await res.text();
+                alert(msg || 'Login failed.');
+                return;
+            }
+            const user = await res.json();
+            currentUser = user;
+            updateUserProfileUI();
+            closeLoginModal();
+            showSection('dashboard-layout');
+        } catch (e) {
+            console.error('Login error', e);
+            alert('Login error. Try again.');
+        }
+    }
+
+    // --- Create session ---
+    async function createSession(event) {
+        event.preventDefault();
+        if (!canOrganize()) {
+            alert('You do not have permission to organize sessions.');
+            return;
+        }
+        const topic = document.getElementById('sess-topic').value.trim();
+        const datetime = document.getElementById('sess-datetime').value;
+        const cost = Number(document.getElementById('sess-cost').value);
+        const category = document.getElementById('sess-category').value;
+        const type = document.getElementById('sess-type').value;
+        const venue = document.getElementById('sess-venue').value.trim();
+        const desc = document.getElementById('sess-desc').value.trim();
+
+        try {
+            const res = await fetch('http://localhost:5000/api/sessions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ topic, datetime, cost, category, type, venue, description: desc })
+            });
+            if (!res.ok) {
+                alert('Failed to create session.');
+                return;
+            }
+            alert('Session created successfully.');
+            document.getElementById('session-creation-form').reset();
+            const filter = document.getElementById('topic-filter');
+            const cat = filter ? filter.value : 'All Topics';
+            loadSessionsToUI(cat);
+            refreshDashboard();
+        } catch (e) {
+            console.error('Session creation error', e);
+            alert('Error creating session.');
+        }
+    }
+
+    // --- Join session ---
+    async function joinSession(sessionId, cost) {
+        if (!canJoin()) {
+            alert('You are not allowed to join sessions with your current role.');
+            return;
+        }
+        try {
+            const res = await fetch('http://localhost:5000/api/enroll', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ session_id: sessionId })
+            });
+            if (!res.ok) {
+                const text = await res.text();
+                alert('Could not join session: ' + text);
+                return;
+            }
+            alert('Joined session successfully.');
+            await refreshDashboard();
+            loadMySchedule();
+        } catch (e) {
+            console.error('Join session error', e);
+            alert('Error joining session.');
+        }
+    }
+
+    // --- My schedule ---
+    async function loadMySchedule() {
+        const container = document.getElementById('my-sessions-list');
+        if (!container) return;
+        container.innerHTML = '';
+        try {
+            const res = await fetch('http://localhost:5000/api/my-sessions', { credentials: 'include' });
+            if (!res.ok) throw new Error('my-sessions error');
+            const sessions = await res.json();
+            if (!sessions.length) {
+                container.innerHTML = '<p class="muted">No sessions yet.</p>';
+                return;
+            }
+
+            sessions.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'session-card mentoring';
+                const roleLabel = s.is_mentor ? 'Mentor' : 'Learner';
+                const attendanceStatus = s.attended ? 'Present' : 'Not Marked';
+                const badgeText = s.badge || 'No Badge Yet';
+
+                const templateUrl = 'https://cdn-useast1.kapwing.com/static/templates/classic-blue-and-gold-award-certificate-template-ivAS3Aaco5IVb3Da-regular.jpg';
+                const editUrl = 'https://www.kapwing.com/studio/editor/templates';
+
+                const templateLink = s.attended
+                    ? `<a href="${templateUrl}" target="_blank">View Template</a>`
+                    : 'No template';
+                const editLink = s.attended
+                    ? `<a href="${editUrl}" target="_blank">Fill & Download</a>`
+                    : 'No certificate yet';
+
+                const isMentor = s.is_mentor;
+                const canManage =
+                    isMentor &&
+                    currentUser &&
+                    (currentUser.role === 'Organizer' || currentUser.role === 'Both');
+
+                const manageBtnHtml = canManage
+                 ? `<button class="btn-primary" onclick="openAttendanceModal(${s.id}, '${s.topic.replace(/'/g, "\\'")}')">
+                         Manage Attendance
+                    </button>`
+                 : '';
+
+                const canGiveFeedback =
+                    !isMentor &&
+                    s.attended &&
+                    currentUser &&
+                    (currentUser.role === 'Learner' || currentUser.role === 'Both');
+
+                const feedbackBtnHtml = canGiveFeedback
+                 ? `<button class="ghost" onclick="openFeedback(${s.id}, '${s.topic.replace(/'/g, "\\'")}')">
+                         Give Feedback
+                    </button>`
+                 : '';
+
+                const canViewFeedback = isMentor;
+                const viewFeedbackBtnHtml = canViewFeedback
+                 ? `<button class="ghost" onclick="openMentorFeedback(${s.id}, '${s.topic.replace(/'/g, "\\'")}')">
+                         View Feedback
+                    </button>`
+                 : '';
+
+                card.innerHTML = `
+                    <p class="meta" style="display:flex;justify-content:space-between">
+                        <span class="label">${roleLabel}</span>
+                        <span>${s.cost} Credits</span>
+                        <span style="font-weight:500">${s.category}</span>
+                    </p>
+                    <h4>${s.topic}</h4>
+                    <p class="by" style="color:#5b4670">by ${s.mentor_name}</p>
+                    <p class="meta" style="color:#5b4670">${new Date(s.datetime).toLocaleString()}</p>
+                    <p class="meta" style="color:#5b4670">${s.venue}</p>
+                    <p class="meta" style="color:#5b4670">Attendance: ${attendanceStatus}</p>
+                    <p class="meta" style="color:#5b4670">Badge: ${badgeText}</p>
+                    <p class="meta" style="color:#5b4670">
+                        ${templateLink} &nbsp;|&nbsp; ${editLink}
+                    </p>
+                    <div style="margin-top:10px; display:flex; justify-content:flex-end; gap:8px;">
+                        ${feedbackBtnHtml}
+                        ${viewFeedbackBtnHtml}
+                        ${manageBtnHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        } catch (e) {
+            console.error('Error loading schedule', e);
+            container.innerHTML = '<p class="muted">Failed to load schedule.</p>';
+        }
+    }
+
+    // --- Feedback helper ---
+    function openFeedback(sessionId, topic) {
+        const titleEl = document.getElementById('feedback-session-title');
+        if (titleEl) {
+            titleEl.textContent = `Feedback for: ${topic}`;
+        }
+        window.currentFeedbackSessionId = sessionId;
+        showSection('feedback');
+    }
+
+    async function submitFeedback() {
+        const rating = Number(document.getElementById('selected-rating').value || 0);
+        const comments = document.getElementById('feedback-text').value.trim();
+        const sessionId = window.currentFeedbackSessionId;
+
+        if (!sessionId) {
+            alert('No session selected for feedback.');
+            return;
+        }
+        if (!rating) {
+            alert('Please select a rating before submitting.');
+            return;
+        }
+
+        try {
+            const res = await fetch('http://localhost:5000/api/feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({
+                    session_id: sessionId,
+                    rating,
+                    comments
+                })
+            });
+            if (!res.ok) {
+                const txt = await res.text();
+                alert('Failed to submit feedback: ' + txt);
+                return;
+            }
+            alert('Thank you! Your feedback has been submitted.');
+            document.getElementById('selected-rating').value = 0;
+            document.getElementById('feedback-text').value = '';
+            showSection('dashboard-layout');
+            showContentArea('my-schedule-content');
+        } catch (e) {
+            console.error('Error submitting feedback', e);
+            alert('Error submitting feedback.');
+        }
+    }
+
+    // --- Mentor feedback view ---
+    async function openMentorFeedback(sessionId, topic) {
+        const titleEl = document.getElementById('mentor-feedback-title');
+        const listEl = document.getElementById('mentor-feedback-list');
+        const modal = document.getElementById('mentor-feedback-modal');
+        if (!listEl || !modal) return;
+
+        if (titleEl) titleEl.textContent = `Feedback – ${topic}`;
+        listEl.innerHTML = '<p class="muted">Loading feedback...</p>';
+        modal.style.display = 'flex';
+
+        try {
+            const res = await fetch(`http://localhost:5000/api/feedback?session_id=${sessionId}`, {
+                credentials: 'include'
+            });
+            if (!res.ok) {
+                listEl.innerHTML = '<p class="muted">Failed to load feedback.</p>';
+                return;
+            }
+            const feedbacks = await res.json();
+            if (!feedbacks.length) {
+                listEl.innerHTML = '<p class="muted">No feedback yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = '';
+            feedbacks.forEach(f => {
+                const div = document.createElement('div');
+                div.className = 'session-card';
+                div.innerHTML = `
+                    <p><strong>${f.learner_name}</strong> – ${f.rating} ★</p>
+                    <p class="muted">${f.comments || 'No comments provided.'}</p>
+                `;
+                listEl.appendChild(div);
+            });
+        } catch (e) {
+            console.error('Error loading feedback', e);
+            listEl.innerHTML = '<p class="muted">Error loading feedback.</p>';
+        }
+    }
+
+    function closeMentorFeedback() {
+        const modal = document.getElementById('mentor-feedback-modal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    // --- Chat (per session) ---
+    function openSessionChat(sessionId, topic) {
+        if (!canChat()) {
+            alert('Please login to use chat.');
+            return;
+        }
+        currentChatSessionId = sessionId;
+
+        showSection('dashboard-layout');
+        showContentArea('chat-content');
+
+        const header = document.querySelector('#chat-content h2');
+        if (header) header.textContent = `Chat – ${topic}`;
+
+        loadChatMessages();
+    }
+
+    async function loadChatMessages() {
+        const box = document.getElementById('chat-messages');
+        if (!box) return;
+
+        if (!currentChatSessionId) {
+            box.innerHTML = '<p class="muted">Open a session chat from the Browse Sessions list.</p>';
+            return;
+        }
+
+        box.innerHTML = '<p class="muted">Loading messages...</p>';
+        try {
+            const res = await fetch(`http://localhost:5000/api/chat?session_id=${currentChatSessionId}`, {
+                credentials: 'include'
+            });
+            if (!res.ok) {
+                box.innerHTML = '<p class="muted">Failed to load chat.</p>';
+                return;
+            }
+            const msgs = await res.json();
+            if (!msgs.length) {
+                box.innerHTML = '<p class="muted">No messages yet. Start the conversation!</p>';
+                return;
+            }
+            box.innerHTML = '';
+            msgs.forEach(m => {
+                const row = document.createElement('div');
+                row.style.marginBottom = '6px';
+                const who = m.sender_role ? `${m.sender_name} (${m.sender_role})` : m.sender_name;
+                row.innerHTML = `<strong>${who}</strong>: ${m.message}`;
+                box.appendChild(row);
+            });
+            box.scrollTop = box.scrollHeight;
+        } catch (e) {
+            console.error('Error loading chat', e);
+            box.innerHTML = '<p class="muted">Error loading chat.</p>';
+        }
+    }
+
+    async function sendChatMessage(event) {
+        event.preventDefault();
+        if (!canChat()) {
+            alert('Please login to use chat.');
+            return;
+        }
+        if (!currentChatSessionId) {
+            alert('Open a session chat from the Browse Sessions list first.');
+            return;
+        }
+        const input = document.getElementById('chat-input');
+        if (!input || !input.value.trim()) return;
+        const text = input.value.trim();
+        try {
+            const res = await fetch('http://localhost:5000/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ message: text, session_id: currentChatSessionId })
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                alert('Failed to send message: ' + t);
+                return;
+            }
+            input.value = '';
+            await loadChatMessages();
+        } catch (e) {
+            console.error('Error sending chat message', e);
+            alert('Error sending message.');
+        }
+    }
+
+    // --- Badges & Certificates ---
+    async function loadBadgesAndCertificates() {
+        const container = document.getElementById('badges-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        try {
+            const res = await fetch('http://localhost:5000/api/my-badges', { credentials: 'include' });
+            if (!res.ok) throw new Error('badges error');
+            const items = await res.json();
+            if (!items.length) {
+                container.innerHTML = '<p class="muted">No badges or certificates yet.</p>';
+                return;
+            }
+
+            items.forEach(b => {
+                const card = document.createElement('div');
+                card.className = 'session-card';
+                const templateLink = b.certificate_template_url
+                    ? `<a href="${b.certificate_template_url}" target="_blank">View Template</a>`
+                    : 'No template';
+                const editLink = b.certificate_edit_url
+                    ? `<a href="${b.certificate_edit_url}" target="_blank">Fill & Download</a>`
+                    : 'No certificate yet';
+
+                card.innerHTML = `
+                    <h4>${b.topic}</h4>
+                    <p class="meta" style="color:#5b4670">${new Date(b.datetime).toLocaleString()}</p>
+                    <p class="meta" style="color:#5b4670">${b.venue}</p>
+                    <p class="meta" style="color:#5b4670">Badge: ${b.badge}</p>
+                    <p class="meta" style="color:#5b4670">
+                        ${templateLink} &nbsp;|&nbsp; ${editLink}
+                    </p>
+                `;
+                container.appendChild(card);
+            });
+        } catch (e) {
+            console.error('Error loading badges', e);
+            container.innerHTML = '<p class="muted">Failed to load badges.</p>';
+        }
+    }
+
+    // --- Attendance modal + actions ---
+    async function openAttendanceModal(sessionId, topic) {
+        const overlay = document.getElementById('attendance-overlay');
+        const list = document.getElementById('attendance-list');
+        const title = document.getElementById('attendance-title');
+        if (!overlay || !list) return;
+
+        title.textContent = `Attendance – ${topic}`;
+        list.innerHTML = '<p class="muted">Loading participants...</p>';
+        overlay.style.display = 'flex';
+
+        try {
+            const res = await fetch(`http://localhost:5000/api/session-participants?session_id=${sessionId}`, {
+                credentials: 'include'
+            });
+            if (!res.ok) {
+                list.innerHTML = '<p class="muted">Failed to load participants.</p>';
+                return;
+            }
+            const participants = await res.json();
+            if (!participants.length) {
+                list.innerHTML = '<p class="muted">No students have enrolled yet.</p>';
+                return;
+            }
+
+            list.innerHTML = '';
+            participants.forEach(p => {
+                const row = document.createElement('div');
+                row.className = 'participant-row';
+                row.innerHTML = `
+                    <div>
+                        <strong>${p.name}</strong>
+                        <div class="muted">${p.student_id}</div>
+                    </div>
+                    <div>
+                        <label>
+                            <input type="checkbox" ${p.present ? 'checked' : ''} 
+                                   onchange="toggleAttendance(${sessionId}, '${p.student_id}', this.checked)">
+                            Present
+                        </label>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        } catch (e) {
+            console.error('Error loading participants', e);
+            list.innerHTML = '<p class="muted">Error loading participants.</p>';
+        }
+    }
+
+    function closeAttendanceModal() {
+        const overlay = document.getElementById('attendance-overlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    async function toggleAttendance(sessionId, studentId, present) {
+        try {
+            const res = await fetch('http://localhost:5000/api/attendance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ session_id: sessionId, student_id: studentId, present })
+            });
+            if (!res.ok) {
+                const txt = await res.text();
+                alert('Failed to update attendance: ' + txt);
+                return;
+            }
+
+            await refreshDashboard();
+            loadMySchedule();
+            loadBadgesAndCertificates();
+        } catch (e) {
+            console.error('Error marking attendance', e);
+            alert('Error marking attendance.');
+        }
+    }
+
+    async function submitSingleAttendance(sessionId, studentId) {
+        const select = document.getElementById(`att-status-${sessionId}-${studentId}`);
+        if (!select) return;
+        const value = select.value;
+        const present = value === 'present';
+
+        try {
+            const res = await fetch('http://localhost:5000/api/attendance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ session_id: sessionId, student_id: studentId, present })
+            });
+            if (!res.ok) {
+                const txt = await res.text();
+                alert('Failed to update attendance: ' + txt);
+                return;
+            }
+
+            await refreshDashboard();
+            loadMySchedule();
+            loadBadgesAndCertificates();
+            alert('Attendance saved.');
+        } catch (e) {
+            console.error('Error marking attendance', e);
+            alert('Error marking attendance.');
+        }
+    }
+
+    function updateContributionView() {
+        updateDashboardStats();
+    }
+
+    // --- Login modal helpers ---
+    function openLoginModal() {
+        const m = document.getElementById('login-modal');
+        if (m) m.style.display = 'flex';
+    }
+    function closeLoginModal() {
+        const m = document.getElementById('login-modal');
+        if (m) m.style.display = 'none';
+    }
+    function loginUser() {
+        openLoginModal();
+    }
+
+    // --- Logout ---
+    function logoutUser() {
+        fetch('http://localhost:5000/api/logout', { method: 'POST', credentials: 'include' })
+            .finally(() => {
+                currentUser = null;
+                window.location.reload();
+            });
+    }
+
+    function toggleVenueInput(type) {
+        const label = document.getElementById('venue-label');
+        if (!label) return;
+        label.textContent = type === 'online'
+            ? 'Online Meeting Link (e.g., Zoom/Meet URL)'
+            : 'Physical Location (e.g., Room, Building)';
+    }
+
+    // star rating handler
+    document.addEventListener('DOMContentLoaded', () => {
+        const stars = document.querySelectorAll('#rating-stars span');
+        const ratingInput = document.getElementById('selected-rating');
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const val = Number(star.getAttribute('data-value'));
+                ratingInput.value = val;
+                stars.forEach(s => {
+                    const v = Number(s.getAttribute('data-value'));
+                    s.style.color = v <= val ? '#f39c12' : '#ccc';
+                });
+            });
+        });
+    });
+
+    // on-load code
+    window.addEventListener('DOMContentLoaded', async () => {
+        await fetchCurrentUser();
+        updateDashboardStats();
+        loadSessionsToUI('All Topics');
+        showSection('home');
+    });
+</script>
+</body>
+</html>
